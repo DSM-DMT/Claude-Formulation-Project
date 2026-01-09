@@ -1,0 +1,694 @@
+# Report Extraction Schemas
+# Defines what data to extract from each report type
+
+appraisal:
+  display_name: "Appraisal"
+  key_fields:
+    - field: property_address
+      description: "Full property address"
+      required: true
+    - field: effective_date
+      description: "Appraisal effective date"
+      required: true
+    - field: as_is_value
+      description: "As-Is Market Value"
+      required: true
+      format: currency
+    - field: as_stabilized_value
+      description: "As-Stabilized Value (if applicable)"
+      required: false
+      format: currency
+    - field: as_complete_value
+      description: "As-Complete Value (if applicable)"
+      required: false
+      format: currency
+    - field: cap_rate
+      description: "Capitalization Rate used"
+      format: percentage
+    - field: noi
+      description: "Net Operating Income"
+      format: currency
+    - field: property_type
+      description: "Property type (Multifamily, Office, Retail, etc.)"
+    - field: year_built
+      description: "Year property was built"
+    - field: total_units
+      description: "Total number of units"
+      format: integer
+    - field: total_sf
+      description: "Total square footage"
+      format: number
+    - field: land_area
+      description: "Land area in acres or SF"
+    - field: comparable_sales
+      description: "List of comparable sales used"
+      type: array
+    - field: income_approach_details
+      description: "Income approach methodology and assumptions"
+    - field: highest_best_use
+      description: "Highest and best use conclusion"
+
+  issue_flags:
+    - pattern: "extraordinary assumption"
+      severity: high
+      description: "Appraisal includes extraordinary assumptions"
+    - pattern: "hypothetical condition"
+      severity: high
+      description: "Appraisal includes hypothetical conditions"
+    - pattern: "subject to"
+      severity: medium
+      description: "Value subject to conditions"
+    - pattern: "deferred maintenance"
+      severity: medium
+      description: "Deferred maintenance noted"
+
+  excel_table:
+    name: "Appraisal Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Effective Date"
+        field: effective_date
+        width: 15
+      - header: "As-Is Value"
+        field: as_is_value
+        width: 18
+        format: "$#,##0"
+      - header: "As-Stabilized"
+        field: as_stabilized_value
+        width: 18
+        format: "$#,##0"
+      - header: "Cap Rate"
+        field: cap_rate
+        width: 12
+        format: "0.00%"
+      - header: "NOI"
+        field: noi
+        width: 15
+        format: "$#,##0"
+
+phase_i_esa:
+  display_name: "Phase I Environmental Site Assessment"
+  key_fields:
+    - field: property_address
+      description: "Site address"
+      required: true
+    - field: report_date
+      description: "Report date"
+      required: true
+    - field: consultant
+      description: "Environmental consultant firm"
+    - field: recs_identified
+      description: "Recognized Environmental Conditions found"
+      type: boolean
+      required: true
+    - field: rec_details
+      description: "Details of each REC"
+      type: array
+    - field: crecs_identified
+      description: "Controlled RECs found"
+      type: boolean
+    - field: crec_details
+      description: "Details of each CREC"
+      type: array
+    - field: hrecs_identified
+      description: "Historical RECs found"
+      type: boolean
+    - field: hrec_details
+      description: "Details of each HREC"
+      type: array
+    - field: de_minimis_conditions
+      description: "De minimis conditions noted"
+      type: array
+    - field: vapor_intrusion_concern
+      description: "Vapor intrusion pathway concerns"
+      type: boolean
+    - field: adjacent_properties
+      description: "Adjacent property concerns"
+    - field: database_listings
+      description: "Regulatory database listings"
+      type: array
+    - field: recommendations
+      description: "Consultant recommendations"
+      type: array
+    - field: phase_ii_recommended
+      description: "Is Phase II recommended"
+      type: boolean
+
+  issue_flags:
+    - pattern: "recognized environmental condition"
+      severity: critical
+      description: "REC identified - requires attention"
+    - pattern: "REC"
+      severity: critical
+      description: "REC identified"
+    - pattern: "phase ii"
+      severity: high
+      description: "Phase II investigation recommended"
+    - pattern: "vapor intrusion"
+      severity: high
+      description: "Vapor intrusion concerns"
+    - pattern: "underground storage tank"
+      severity: high
+      description: "UST identified on or near site"
+    - pattern: "contamination"
+      severity: high
+      description: "Contamination referenced"
+    - pattern: "historical rec"
+      severity: medium
+      description: "Historical REC noted"
+    - pattern: "controlled rec"
+      severity: medium
+      description: "Controlled REC noted"
+    - pattern: "adjacent"
+      severity: low
+      description: "Adjacent property concerns"
+
+  excel_table:
+    name: "Environmental Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Report Date"
+        field: report_date
+        width: 15
+      - header: "RECs"
+        field: recs_identified
+        width: 10
+      - header: "CRECs"
+        field: crecs_identified
+        width: 10
+      - header: "HRECs"
+        field: hrecs_identified
+        width: 10
+      - header: "Phase II Needed"
+        field: phase_ii_recommended
+        width: 15
+      - header: "Key Findings"
+        field: rec_details
+        width: 50
+
+radon:
+  display_name: "Radon Report"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: test_date
+      description: "Test date(s)"
+      required: true
+    - field: test_type
+      description: "Test type (short-term, long-term, continuous)"
+    - field: test_locations
+      description: "Locations tested"
+      type: array
+    - field: radon_levels
+      description: "Radon levels by location (pCi/L)"
+      type: array
+      required: true
+    - field: average_level
+      description: "Average radon level"
+      format: number
+    - field: max_level
+      description: "Maximum radon level detected"
+      format: number
+    - field: exceeds_epa_action
+      description: "Exceeds EPA action level of 4.0 pCi/L"
+      type: boolean
+    - field: mitigation_recommended
+      description: "Mitigation recommended"
+      type: boolean
+    - field: mitigation_system_present
+      description: "Existing mitigation system"
+      type: boolean
+
+  issue_flags:
+    - pattern: "above 4"
+      severity: high
+      description: "Radon level exceeds EPA action level"
+    - pattern: "mitigation recommended"
+      severity: high
+      description: "Radon mitigation recommended"
+    - pattern: "elevated"
+      severity: medium
+      description: "Elevated radon levels noted"
+
+  excel_table:
+    name: "Radon Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Test Date"
+        field: test_date
+        width: 15
+      - header: "Avg Level (pCi/L)"
+        field: average_level
+        width: 18
+        format: "0.0"
+      - header: "Max Level"
+        field: max_level
+        width: 15
+        format: "0.0"
+      - header: "Exceeds EPA"
+        field: exceeds_epa_action
+        width: 12
+      - header: "Mitigation Needed"
+        field: mitigation_recommended
+        width: 18
+
+tax_analysis:
+  display_name: "Tax Analysis"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: parcel_id
+      description: "Tax parcel ID/APN"
+    - field: current_assessed_value
+      description: "Current assessed value"
+      format: currency
+    - field: land_value
+      description: "Land assessed value"
+      format: currency
+    - field: improvement_value
+      description: "Improvement assessed value"
+      format: currency
+    - field: current_tax_amount
+      description: "Current annual tax amount"
+      format: currency
+      required: true
+    - field: tax_rate
+      description: "Effective tax rate"
+      format: percentage
+    - field: projected_reassessment
+      description: "Projected reassessed value"
+      format: currency
+    - field: projected_tax_amount
+      description: "Projected annual tax after reassessment"
+      format: currency
+    - field: special_assessments
+      description: "Special assessments or districts"
+      type: array
+    - field: exemptions
+      description: "Current exemptions"
+      type: array
+    - field: appeal_history
+      description: "Tax appeal history"
+    - field: appeal_recommendation
+      description: "Appeal recommended"
+      type: boolean
+
+  issue_flags:
+    - pattern: "reassessment"
+      severity: medium
+      description: "Property subject to reassessment"
+    - pattern: "special assessment"
+      severity: medium
+      description: "Special assessments apply"
+    - pattern: "appeal"
+      severity: low
+      description: "Tax appeal history or potential"
+
+  excel_table:
+    name: "Tax Analysis Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Parcel ID"
+        field: parcel_id
+        width: 20
+      - header: "Assessed Value"
+        field: current_assessed_value
+        width: 18
+        format: "$#,##0"
+      - header: "Current Taxes"
+        field: current_tax_amount
+        width: 18
+        format: "$#,##0"
+      - header: "Projected Taxes"
+        field: projected_tax_amount
+        width: 18
+        format: "$#,##0"
+      - header: "Tax Rate"
+        field: tax_rate
+        width: 12
+        format: "0.00%"
+
+zoning:
+  display_name: "Zoning Report"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: current_zoning
+      description: "Current zoning classification"
+      required: true
+    - field: zoning_description
+      description: "Zoning classification description"
+    - field: permitted_uses
+      description: "Permitted uses"
+      type: array
+    - field: conditional_uses
+      description: "Conditional/special uses"
+      type: array
+    - field: current_use_conforming
+      description: "Is current use conforming"
+      type: boolean
+      required: true
+    - field: nonconforming_details
+      description: "Details of any nonconformity"
+    - field: density_allowed
+      description: "Maximum density allowed"
+    - field: height_limit
+      description: "Maximum height allowed"
+    - field: setbacks
+      description: "Required setbacks"
+    - field: parking_requirements
+      description: "Parking requirements"
+    - field: far
+      description: "Floor Area Ratio"
+      format: number
+    - field: lot_coverage
+      description: "Maximum lot coverage"
+      format: percentage
+    - field: variances
+      description: "Existing variances"
+      type: array
+    - field: pending_changes
+      description: "Pending zoning changes"
+
+  issue_flags:
+    - pattern: "non-conforming"
+      severity: critical
+      description: "Non-conforming use or structure"
+    - pattern: "nonconforming"
+      severity: critical
+      description: "Non-conforming use or structure"
+    - pattern: "variance required"
+      severity: high
+      description: "Variance required for current/proposed use"
+    - pattern: "conditional use"
+      severity: medium
+      description: "Conditional use permit required"
+    - pattern: "pending"
+      severity: medium
+      description: "Pending zoning changes"
+
+  excel_table:
+    name: "Zoning Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Zoning"
+        field: current_zoning
+        width: 15
+      - header: "Conforming"
+        field: current_use_conforming
+        width: 12
+      - header: "Max Density"
+        field: density_allowed
+        width: 15
+      - header: "Height Limit"
+        field: height_limit
+        width: 15
+      - header: "FAR"
+        field: far
+        width: 10
+        format: "0.00"
+
+cost_to_complete:
+  display_name: "Cost to Complete"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: report_date
+      description: "Report date"
+      required: true
+    - field: consultant
+      description: "Cost consultant firm"
+    - field: total_budget
+      description: "Total project budget"
+      format: currency
+      required: true
+    - field: costs_to_date
+      description: "Costs incurred to date"
+      format: currency
+    - field: remaining_costs
+      description: "Remaining costs to complete"
+      format: currency
+      required: true
+    - field: hard_costs_remaining
+      description: "Remaining hard costs"
+      format: currency
+    - field: soft_costs_remaining
+      description: "Remaining soft costs"
+      format: currency
+    - field: contingency
+      description: "Contingency amount"
+      format: currency
+    - field: contingency_percentage
+      description: "Contingency as percentage"
+      format: percentage
+    - field: completion_percentage
+      description: "Percentage complete"
+      format: percentage
+    - field: estimated_completion_date
+      description: "Estimated completion date"
+    - field: budget_variances
+      description: "Notable budget variances"
+      type: array
+    - field: change_orders
+      description: "Change orders"
+      type: array
+    - field: holdback_recommended
+      description: "Recommended holdback amount"
+      format: currency
+
+  issue_flags:
+    - pattern: "over budget"
+      severity: high
+      description: "Project over budget"
+    - pattern: "cost overrun"
+      severity: high
+      description: "Cost overruns identified"
+    - pattern: "delay"
+      severity: medium
+      description: "Schedule delays noted"
+    - pattern: "change order"
+      severity: medium
+      description: "Significant change orders"
+    - pattern: "contingency"
+      severity: low
+      description: "Contingency considerations"
+
+  excel_table:
+    name: "Cost to Complete Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Total Budget"
+        field: total_budget
+        width: 18
+        format: "$#,##0"
+      - header: "Spent to Date"
+        field: costs_to_date
+        width: 18
+        format: "$#,##0"
+      - header: "Remaining"
+        field: remaining_costs
+        width: 18
+        format: "$#,##0"
+      - header: "% Complete"
+        field: completion_percentage
+        width: 12
+        format: "0%"
+      - header: "Est. Completion"
+        field: estimated_completion_date
+        width: 15
+
+plan_cost_review:
+  display_name: "Plan & Cost Review"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: report_date
+      description: "Report date"
+      required: true
+    - field: reviewer
+      description: "Review firm"
+    - field: proposed_budget
+      description: "Sponsor's proposed budget"
+      format: currency
+    - field: reviewed_budget
+      description: "Reviewer's assessed budget"
+      format: currency
+    - field: budget_variance
+      description: "Variance between proposed and reviewed"
+      format: currency
+    - field: hard_cost_psf
+      description: "Hard cost per square foot"
+      format: currency
+    - field: scope_adequacy
+      description: "Is scope adequate for project"
+      type: boolean
+    - field: scope_concerns
+      description: "Scope concerns identified"
+      type: array
+    - field: missing_items
+      description: "Missing scope items"
+      type: array
+    - field: timeline_assessment
+      description: "Timeline reasonableness assessment"
+    - field: recommended_contingency
+      description: "Recommended contingency"
+      format: percentage
+    - field: overall_opinion
+      description: "Overall opinion on budget adequacy"
+
+  issue_flags:
+    - pattern: "inadequate"
+      severity: high
+      description: "Budget or scope inadequate"
+    - pattern: "missing"
+      severity: high
+      description: "Missing scope items"
+    - pattern: "underbudgeted"
+      severity: high
+      description: "Line items underbudgeted"
+    - pattern: "unrealistic"
+      severity: medium
+      description: "Unrealistic assumptions"
+    - pattern: "recommend"
+      severity: low
+      description: "Reviewer recommendations"
+
+  excel_table:
+    name: "Plan & Cost Review Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Proposed Budget"
+        field: proposed_budget
+        width: 18
+        format: "$#,##0"
+      - header: "Reviewed Budget"
+        field: reviewed_budget
+        width: 18
+        format: "$#,##0"
+      - header: "Variance"
+        field: budget_variance
+        width: 18
+        format: "$#,##0"
+      - header: "Hard $/SF"
+        field: hard_cost_psf
+        width: 12
+        format: "$#,##0"
+      - header: "Scope OK"
+        field: scope_adequacy
+        width: 10
+
+pca:
+  display_name: "Property Condition Assessment"
+  key_fields:
+    - field: property_address
+      description: "Property address"
+      required: true
+    - field: report_date
+      description: "Report date"
+      required: true
+    - field: consultant
+      description: "PCA consultant firm"
+    - field: property_type
+      description: "Property type"
+    - field: year_built
+      description: "Year built"
+    - field: total_units
+      description: "Total units"
+      format: integer
+    - field: total_sf
+      description: "Total square footage"
+      format: number
+    - field: immediate_repairs
+      description: "Immediate repair costs (Year 1)"
+      format: currency
+      required: true
+    - field: short_term_repairs
+      description: "Short-term repairs (Years 2-5)"
+      format: currency
+    - field: long_term_reserves
+      description: "Long-term reserves (Years 6-12)"
+      format: currency
+    - field: total_pca_cost
+      description: "Total 12-year PCA cost"
+      format: currency
+    - field: deferred_maintenance
+      description: "Deferred maintenance items"
+      type: array
+    - field: capital_needs
+      description: "Major capital needs"
+      type: array
+    - field: code_violations
+      description: "Code violations identified"
+      type: array
+    - field: ada_compliance
+      description: "ADA compliance status"
+    - field: overall_condition
+      description: "Overall property condition rating"
+
+  issue_flags:
+    - pattern: "immediate"
+      severity: high
+      description: "Immediate repairs required"
+    - pattern: "code violation"
+      severity: high
+      description: "Code violations identified"
+    - pattern: "safety"
+      severity: critical
+      description: "Safety concerns identified"
+    - pattern: "structural"
+      severity: critical
+      description: "Structural issues identified"
+    - pattern: "deferred maintenance"
+      severity: medium
+      description: "Significant deferred maintenance"
+    - pattern: "ada"
+      severity: medium
+      description: "ADA compliance concerns"
+
+  excel_table:
+    name: "PCA Summary"
+    columns:
+      - header: "Property"
+        field: property_address
+        width: 40
+      - header: "Year Built"
+        field: year_built
+        width: 12
+      - header: "Immediate (Yr 1)"
+        field: immediate_repairs
+        width: 18
+        format: "$#,##0"
+      - header: "Short-Term (2-5)"
+        field: short_term_repairs
+        width: 18
+        format: "$#,##0"
+      - header: "Long-Term (6-12)"
+        field: long_term_reserves
+        width: 18
+        format: "$#,##0"
+      - header: "Total 12-Year"
+        field: total_pca_cost
+        width: 18
+        format: "$#,##0"
+      - header: "Condition"
+        field: overall_condition
+        width: 15

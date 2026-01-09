@@ -1,0 +1,5 @@
+# This file ensures the output directory is tracked by git
+# Generated files will appear in subdirectories:
+# - excel/     - Excel workbooks
+# - summaries/ - Markdown summaries
+# - memos/     - Memo section content

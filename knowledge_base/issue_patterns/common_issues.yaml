@@ -1,0 +1,196 @@
+# Common Issues Reference
+# Used for pattern matching and response guidance
+
+environmental_issues:
+  rec_found:
+    description: "Recognized Environmental Condition identified"
+    severity: critical
+    typical_causes:
+      - "Historical industrial use"
+      - "Underground storage tanks (current or former)"
+      - "Dry cleaner operations"
+      - "Gas station operations"
+      - "Manufacturing/chemical use"
+    next_steps:
+      - "Commission Phase II Environmental Site Assessment"
+      - "Budget for testing: typically $15,000-$50,000"
+      - "Understand scope of potential contamination"
+      - "Evaluate remediation costs if contamination confirmed"
+    deal_impact: "May require environmental escrow, indemnity, or price reduction"
+
+  vapor_intrusion:
+    description: "Vapor intrusion pathway concern"
+    severity: high
+    typical_causes:
+      - "Nearby contaminated groundwater"
+      - "Historical solvent use"
+      - "Adjacent dry cleaner or industrial site"
+    next_steps:
+      - "Vapor intrusion assessment"
+      - "Indoor air sampling"
+      - "Sub-slab vapor sampling"
+    deal_impact: "May require vapor mitigation system ($5,000-$50,000)"
+
+  phase_ii_recommended:
+    description: "Phase II investigation recommended by consultant"
+    severity: high
+    next_steps:
+      - "Evaluate scope of recommended Phase II"
+      - "Obtain Phase II proposal and cost estimate"
+      - "Consider timing relative to closing"
+
+radon_issues:
+  exceeds_epa:
+    description: "Radon levels exceed EPA action level of 4.0 pCi/L"
+    severity: high
+    threshold: 4.0
+    next_steps:
+      - "Require radon mitigation as condition of closing"
+      - "Budget for mitigation: $800-$2,500 per mitigation point"
+      - "Plan for post-mitigation testing"
+    deal_impact: "Standard remediation, typically seller responsibility"
+
+  elevated_not_exceeding:
+    description: "Radon levels 2.0-4.0 pCi/L (elevated but below action level)"
+    severity: low
+    next_steps:
+      - "Consider preventive mitigation"
+      - "Retest during heating season if tested in summer"
+    deal_impact: "Informational, no action typically required"
+
+appraisal_issues:
+  extraordinary_assumption:
+    description: "Appraisal includes extraordinary assumptions"
+    severity: high
+    common_examples:
+      - "Assumes completion of renovations"
+      - "Assumes all units rented at market"
+      - "Assumes resolution of environmental issue"
+    next_steps:
+      - "Verify assumption is reasonable"
+      - "Ensure loan documents reflect conditionality"
+      - "Consider impact if assumption not realized"
+
+  subject_to_completion:
+    description: "Value subject to completion of repairs or renovations"
+    severity: medium
+    next_steps:
+      - "Verify scope of required work"
+      - "Establish holdback equal to completion costs"
+      - "Require completion inspection before holdback release"
+
+  declining_market:
+    description: "Market conditions trending downward"
+    severity: medium
+    next_steps:
+      - "Consider additional cushion in underwriting"
+      - "Evaluate exposure period assumptions"
+
+zoning_issues:
+  non_conforming_use:
+    description: "Property use does not conform to current zoning"
+    severity: critical
+    next_steps:
+      - "Verify legal non-conforming status"
+      - "Understand abandonment rules"
+      - "Evaluate expansion/modification limitations"
+    deal_impact: "May limit future flexibility, impact value"
+
+  non_conforming_structure:
+    description: "Building does not meet current zoning requirements"
+    severity: high
+    common_examples:
+      - "Exceeds height limit"
+      - "Inadequate setbacks"
+      - "Exceeds FAR"
+      - "Insufficient parking"
+    next_steps:
+      - "Confirm grandfathered status"
+      - "Understand rebuild rights"
+      - "Verify insurance will cover non-conforming structure"
+
+  variance_required:
+    description: "Variance required for current or proposed use"
+    severity: medium
+    next_steps:
+      - "Evaluate likelihood of variance approval"
+      - "Budget for application process"
+      - "Understand timeline risk"
+
+pca_issues:
+  immediate_repairs:
+    description: "Significant immediate repairs required"
+    severity: high
+    threshold: 100000
+    next_steps:
+      - "Escrow immediate repair amount"
+      - "Require completion before or shortly after closing"
+      - "Verify contractor estimates"
+    deal_impact: "May require price adjustment or escrow"
+
+  deferred_maintenance:
+    description: "Significant deferred maintenance identified"
+    severity: medium
+    next_steps:
+      - "Factor into CapEx/replacement reserve budget"
+      - "Prioritize by urgency"
+      - "Consider impact on NOI projections"
+
+  structural_concerns:
+    description: "Structural issues identified"
+    severity: critical
+    next_steps:
+      - "Commission structural engineering evaluation"
+      - "Obtain repair cost estimates"
+      - "Evaluate deal economics with repair costs"
+    deal_impact: "May require significant price adjustment"
+
+  code_violations:
+    description: "Building code violations identified"
+    severity: high
+    next_steps:
+      - "Obtain correction cost estimates"
+      - "Verify timeline for correction"
+      - "Require seller cure or escrow"
+
+construction_issues:
+  cost_overrun:
+    description: "Project costs exceed original budget"
+    severity: high
+    next_steps:
+      - "Analyze causes of overrun"
+      - "Evaluate contingency adequacy"
+      - "Assess impact on project economics"
+    deal_impact: "May require additional equity, reduced returns"
+
+  schedule_delay:
+    description: "Project behind schedule"
+    severity: medium
+    next_steps:
+      - "Understand cause of delay"
+      - "Evaluate impact on interest carry"
+      - "Assess lease-up/stabilization timeline"
+
+  inadequate_contingency:
+    description: "Contingency appears insufficient"
+    severity: high
+    next_steps:
+      - "Require increased contingency"
+      - "Evaluate completion risk"
+      - "Consider construction holdback"
+
+tax_issues:
+  reassessment_pending:
+    description: "Property subject to reassessment upon sale"
+    severity: medium
+    next_steps:
+      - "Model post-reassessment taxes"
+      - "Verify projections in underwriting"
+      - "Consider tax appeal strategy"
+
+  special_assessments:
+    description: "Special assessments apply to property"
+    severity: low
+    next_steps:
+      - "Verify amount and duration"
+      - "Confirm included in operating expense projections"
